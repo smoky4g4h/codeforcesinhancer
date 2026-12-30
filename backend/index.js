@@ -6,11 +6,23 @@ const Port  = process.env.Port || 2345;
 
 app.use(express.json());
 
+app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/', (req,res)=>{
+// Testing the API with backend to frontend:- api/test
+app.get('/api/test', (req,res)=>{
     
-    res.send('Hii from backend');
+    return res.json({messege:'Hii from backend'});
 
+})
+user = {};
+app.post('/api/check', async (req,res)=>{
+    let handel = req.body.handle;
+    let api = `https://codeforces.com/api/user.info?handles=${handel}`;
+    let data = await fetch(api);
+    let data2 = await data.json();
+
+    console.log(data2);
+    return res.json({g: handel});
 })
 
 
